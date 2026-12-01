@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérif Présidentielle 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday civic tool: friendly, calm, easy to read
+   IDEA a scoreboard you can browse: one card per candidate, same size, same rules
+   PICTURE a medal podium (gold, silver, bronze) beside a big counter
+   COLOUR airy white-blue ground, deep blue navigation, soft verdict colours: red faux, amber partiel, green vrai, slate invérifiable
+   TYPE Schibsted Grotesk throughout, heavy weights for figures
+   LAYOUT title + counter, podium, then ranking and latest checks side by side; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#0f1420);--panel:light-dark(#ffffff,#18202f);--soft:light-dark(#eaf0fb,#1f2a3d);--ink:light-dark(#172033,#e8edf6);--mute:light-dark(#5b6579,#9aa6ba);--rule:light-dark(#dfe5ef,#2a3548);--brand:light-dark(#2856d8,#7aa2ff);--nav:light-dark(#1d3f9e,#121a2a);--faux:light-dark(#e5484d,#ff6b70);--fauxbg:light-dark(#fdecec,#3a1d22);--mix:light-dark(#e09b13,#f2b84b);--mixbg:light-dark(#fdf4e1,#3a2e17);--vrai:light-dark(#1a9e6a,#3ccf91);--vraibg:light-dark(#e6f6ef,#16332a);--inv:light-dark(#8b95a7,#7d889c);--invbg:light-dark(#eef1f5,#252d3b);--gold:#f3c544;--silver:#c9d2de;--bronze:#e3a56f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brand)}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,46px);font-weight:800}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{background:var(--nav);color:#fff;padding:10px max(5vw,16px);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;gap:14px;align-items:center}
+.brand{font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap;color:#fff}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:#dbe5ff;padding:8px 12px;border-radius:20px;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14);outline:none;color:#fff}
+nav a[aria-current=page]{background:#fff;color:#1d3f9e;font-weight:700}
+.notice{background:var(--soft);color:var(--ink);font-size:14px;padding:10px max(5vw,16px)}
+.notice .wrap{display:flex;gap:10px;align-items:flex-start}
+.notice b{white-space:nowrap}
+.lead{font-size:17px;max-width:66ch;color:var(--mute);margin:12px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.count{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:22px 24px;box-shadow:0 6px 24px rgba(30,60,140,.08)}
+.count b{display:block;font-size:clamp(56px,8vw,84px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--faux)}
+.count span{font-size:15px;color:var(--mute)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:22px;align-items:center}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl-l{font-size:13px;color:var(--mute);font-weight:600}
+.seg{display:inline-flex;background:var(--soft);border-radius:22px;padding:3px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:40px;border-radius:20px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--brand);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.seg button:focus-visible,.filters button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.podwrap{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:clamp(16px,2.5vw,28px);margin-top:28px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px);align-items:end;margin-top:18px;height:330px}
+.step{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;text-decoration:none;color:var(--ink)}
+.av{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-weight:800;font-size:19px;background:var(--soft);color:var(--brand);border:3px solid var(--c)}
+.step .who{font-weight:800;font-size:clamp(16px,2vw,20px);line-height:1.15}
+.step .pty{font-size:13px;color:var(--mute);margin-bottom:8px}
+.step .blk{background:var(--c);color:#1c1c1c;border-radius:12px 12px 0 0;display:flex;flex-direction:column;justify-content:flex-start;padding:14px 6px;transition:height .6s ease}
+.step .blk b{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1}
+.step .blk small{font-size:13px}
+.step .rk{font-size:15px;font-weight:800;margin-top:6px}
+.step:hover .who{color:var(--brand)}
+.base{height:8px;background:var(--rule);border-radius:4px}
+.warn{background:var(--mixbg);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule);padding:8px 6px}
+td{border-bottom:1px solid var(--rule);padding:10px 6px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.who-c{display:flex;gap:10px;align-items:center}
+.who-c .av{width:36px;height:36px;font-size:13px;margin:0;border-width:2px;flex:none}
+.who-c a{text-decoration:none;color:var(--ink);font-weight:700}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft);min-width:110px;gap:2px}
+.bar i{display:block;height:100%}
+.f{background:var(--faux)}.m{background:var(--mix)}.v{background:var(--vrai)}.u{background:var(--inv)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.low td{opacity:.62}
+.chip{display:inline-flex;gap:5px;align-items:center;font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;white-space:nowrap;color:var(--c);background:var(--cb)}
+.chip i{font-style:normal}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.items{list-style:none;margin:0;padding:0}
+.items li{border-top:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 14px}
+.items li:first-child{border-top:0}
+.items .q{font-size:16px}
+.items .meta{grid-column:2;font-size:14px;color:var(--mute)}
+.items .meta a{white-space:nowrap}
+.items .side{grid-row:span 2;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.items .d{font-size:13px;color:var(--mute);white-space:nowrap}
+.dup{font-size:13px;color:var(--mute);font-style:italic}
+.tier2{display:inline-block;font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--rule);border-radius:10px;padding:1px 8px;margin-left:4px}
+.chead{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.chead .av{width:72px;height:72px;font-size:24px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:18px}
+.stats div{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.stats b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.stats span{font-size:14px;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:20px;padding:7px 14px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.agg{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:14px}
+.agg ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.ct{border-top:1px solid var(--rule);padding:12px 0}
+.ct:first-child{border-top:0;padding-top:0}
+.ct-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ct-p{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;font-size:15px;padding:6px 0 6px 10px;border-left:3px solid var(--rule)}
+.ct-p+.ct-p{border-left-color:var(--brand);margin-top:4px}
+.ct-d{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+.wts{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.wrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}
+.w{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.w::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.w select{font:inherit;font-size:16px;min-height:40px;padding:4px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.wreset{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border:1px solid var(--rule);border-radius:20px;background:none;color:var(--brand);cursor:pointer}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;margin-top:14px}
+.fl input,.fl select,.fl textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.fl textarea{resize:vertical}
+.fl :focus-visible,.btn:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:14px}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:22px;padding:12px 20px;background:var(--brand);color:#fff;cursor:pointer;min-height:44px}
+.btn[disabled]{opacity:.5;cursor:default}
+.st{font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.empty{background:var(--soft);border-radius:12px;padding:16px;color:var(--mute)}
+.method p,.method li{max-width:72ch}
+.method h3{margin-top:26px}
+footer{background:var(--nav);color:#e6ecff;padding:26px max(5vw,16px);font-size:14px}
+footer a{color:#fff}
+footer p{margin:6px 0;max-width:95ch}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+#wct[hidden]{display:none!important}
+.gridc{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media(max-width:860px){.hero,.grid2,.gridc{grid-template-columns:minmax(0,1fr)}.chead{grid-template-columns:auto minmax(0,1fr)}.chead>div:last-child{grid-column:1/-1}}
+@media(max-width:600px){.podium{height:300px}.step .pty{display:none}.av{width:44px;height:44px;font-size:15px}table{font-size:14px}th,td{padding:8px 4px}.items li{grid-template-columns:minmax(0,1fr)}.items .side{grid-row:auto;flex-direction:row;align-items:center;gap:10px}.items .meta{grid-column:1}.notice b{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.step .blk{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#accueil">Vérif 2027</a>
+  <nav id="nav" aria-label="Candidats"></nav>
+</div></header>
+<div class="notice"><div class="wrap"><span><b>Projet citoyen, non officiel.</b> Site personnel réalisé par un particulier, sans lien avec un média, un parti ou une institution. L'auteur n'est pas journaliste : il recense des vérifications publiées par d'autres et ne rend aucun verdict lui-même. <a href="#methode">En savoir plus</a> · <a href="#proposer">Proposer une vérification</a></span></div></div>
+
+<main>
+<section id="v-accueil">
+  <div class="band"><div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Présidentielle 2027 : les affirmations des candidats passées au crible</h1>
+        <p class="lead">Chaque déclaration recensée ici a été vérifiée par une rédaction de fact-checking. Seuls comptent les propos tenus par le candidat lui-même, jamais les rumeurs qui le visent.</p>
+        <div class="controls">
+          <div class="ctl"><span class="ctl-l">Classement</span><span class="seg" id="seg-mode"><button data-v="avg" aria-pressed="true">Indice pondéré</button><button data-v="sum" aria-pressed="false">Total de points</button><button data-v="share" aria-pressed="false">Part de faux</button></span></div>
+          <div class="ctl"><span class="ctl-l">Période</span><span class="seg" id="seg-per"><button data-v="all" aria-pressed="true">Tout l'historique</button><button data-v="2025" aria-pressed="false">Depuis 2025</button></span></div>
+          <div class="ctl"><span class="ctl-l">Sources</span><span class="seg" id="seg-src"><button data-v="t1" aria-pressed="true">Rédactions identifiées</button><button data-v="all" aria-pressed="false">+ analyses de débats</button></span></div>
+          <div class="ctl"><span class="ctl-l">Minimum pour être classé</span><span class="seg" id="seg-min"><button data-v="5" aria-pressed="false">5</button><button data-v="10" aria-pressed="true">10</button><button data-v="15" aria-pressed="false">15</button></span></div>
+        </div>
+        <div class="wts" id="wts"><div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><span class="ctl-l">Barème (points)</span><span style="display:flex;gap:8px;align-items:center"><span class="ctl-l">Contradictions et revirements</span><span class="seg" id="seg-ctr"><button data-v="1" aria-pressed="true">Inclus</button><button data-v="0" aria-pressed="false">Exclus</button></span></span></div><div class="wrow">
+          <label class="w" style="--c:var(--faux)">Faux<select id="w-f"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label class="w" style="--c:var(--mix)">Trompeur / partiel<select id="w-m"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label class="w" style="--c:var(--inv)">Invérifiable<select id="w-u"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label class="w" style="--c:var(--vrai)">Vrai<select id="w-v"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <span id="wct" style="display:contents"><label class="w" style="--c:var(--brand)">Contradiction<select id="w-c"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label class="w" style="--c:var(--brand)">Revirement<select id="w-r"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label></span>
+          <button type="button" class="wreset" id="w-reset">Barème par défaut</button></div></div>
+      </div>
+      <div class="count"><b id="cnt">0</b><span id="cnt-l">affirmations jugées fausses ou plutôt fausses</span></div>
+    </div>
+
+    <div class="podwrap">
+      <h2 id="pod-title">Le podium pondéré</h2>
+      <p class="lead" id="pod-sub" style="margin-top:6px;font-size:15px"></p>
+      <div class="podium" id="podium"></div>
+      <div class="base"></div>
+      <div class="warn"><b>À lire avant d'interpréter.</b> Ce classement montre ce que les rédactions ont choisi de vérifier, pas l'honnêteté d'une personne. Les fact-checkeurs examinent surtout les phrases qui circulent et paraissent douteuses ; un candidat très exposé ou ancien en politique accumule plus de vérifications. Une affirmation fausse n'est pas forcément un mensonge : rien ici ne présume de l'intention.</div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap grid2">
+    <div class="panel">
+      <h2>Classement complet</h2>
+      <div class="key"><span style="--c:var(--faux)">Faux</span><span style="--c:var(--mix)">Trompeur / partiel</span><span style="--c:var(--vrai)">Vrai</span><span style="--c:var(--inv)">Invérifiable</span></div>
+      <div class="scroll" style="margin-top:10px"><table>
+        <thead><tr><th>Candidat</th><th>Verdicts</th><th class="n">Vérifiées</th><th class="n" id="rk-col">Indice</th></tr></thead>
+        <tbody id="rank"></tbody>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2>Dernières vérifications</h2>
+      <ul class="items" id="latest" style="margin-top:8px"></ul>
+    </div>
+  </div></div>
+</section>
+
+<section id="v-cand" hidden>
+  <div class="band"><div class="wrap">
+    <div class="chead">
+      <div class="av" id="c-av" style="--c:var(--brand)"></div>
+      <div>
+        <h1 id="c-name"></h1>
+        <p class="lead" id="c-meta" style="margin-top:6px"></p>
+      </div>
+      <div>
+        <div class="bar" id="c-bar" style="height:16px"></div>
+        <div class="key"><span style="--c:var(--faux)">Faux</span><span style="--c:var(--mix)">Trompeur / partiel</span><span style="--c:var(--vrai)">Vrai</span><span style="--c:var(--inv)">Invérifiable</span></div>
+      </div>
+    </div>
+    <div class="stats" id="c-stats"></div>
+    <div class="grid2 gridc" style="margin-top:24px">
+      <div class="panel">
+        <h2>Déclarations vérifiées</h2>
+        <div class="filters" id="c-filt"></div>
+        <ul class="items" id="c-list"></ul>
+        <div id="c-agg"></div>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>Contradictions et revirements</h2>
+          <div id="c-ctr" style="margin-top:12px"></div>
+          <p style="font-size:13px;color:var(--mute);margin:12px 0 0">Deux positions datées sur le même sujet, relevées par la presse. Comptées 1 point chacune dans l’indice pondéré (option réglable sur l’accueil), jamais dans la part de faux.</p>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Comment lire cette fiche</h3>
+          <p style="font-size:15px;margin:8px 0 0">Les citations sont celles retenues par la rédaction qui a vérifié, parfois résumées. Le lien « Fiche » mène à la vérification ou à son relevé. Quand une même phrase a été vérifiée par plusieurs rédactions, elle ne compte qu'une fois, avec le verdict le plus favorable au candidat.</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+
+<section id="v-proposer" hidden>
+  <div class="band"><div class="wrap grid2 gridc">
+    <div class="panel">
+      <h1 style="font-size:clamp(26px,3.6vw,36px)">Proposer une vérification</h1>
+      <p class="lead" style="font-size:16px">Vous avez repéré une vérification publiée par une rédaction, ou une contradiction documentée par la presse ? Le formulaire de contribution ouvrira très prochainement sur cette page. Rien ne sera publié directement : chaque proposition sera relue, et retenue seulement si la source est vérifiable et que les règles de la <a href="#methode">méthode</a> sont respectées.</p>
+      <p class="empty" style="margin-top:14px">Formulaire bientôt disponible.</p>
+    </div>
+    <div class="panel">
+      <h3>Ce qui sera accepté</h3>
+      <ul style="font-size:15px;padding-left:18px;margin:8px 0 0">
+        <li>Une vérification publiée par une rédaction (AFP Factuel, franceinfo, Les Décodeurs, CheckNews, TF1 Info, Les Surligneurs, 20 Minutes…), avec son verdict.</li>
+        <li>Une contradiction : deux déclarations datées du candidat, sur le même sujet, mises en regard par un média.</li>
+        <li>Pas de rumeur, de capture d'écran sans source, de vidéo coupée ni d'avis personnel.</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<section id="v-methode" class="method" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Méthode et avertissement</h1>
+    <div class="warn" style="max-width:80ch"><b>Ce site n'a aucun caractère officiel.</b> C'est un projet personnel et citoyen, réalisé bénévolement par un particulier qui n'est pas journaliste. Il ne dépend d'aucun média, parti, candidat ou institution, et ne produit aucune vérification de lui-même : il rassemble et classe des verdicts déjà publiés par des rédactions, en appliquant les mêmes règles à tous. En cas de doute, l'article d'origine fait foi.</div>
+    <h3>Deux niveaux de sources</h3>
+    <ul>
+      <li><b>Rédactions identifiées</b> (affichées par défaut) : TF1 Info (Les Vérificateurs), AFP Factuel, Franceinfo (Vrai ou faux), Le Monde (Les Décodeurs), 20 Minutes, Le Dauphiné Libéré, DE FACTO, Numerama et Les Surligneurs (vérification juridique). La plupart ont été rassemblées via l'agrégateur Poligraph, qui reprend les verdicts publiés.</li>
+      <li><b>Analyses de débats</b> (à activer) : sites indépendants qui ont vérifié l'ensemble des affirmations d'un débat télévisé, sans que leur éditeur soit identifié. Aujourd'hui : l'analyse « Le débat Medef au scanner » (larroumec.fr) du débat du 27 août 2026, qui couvre les sept candidats présents. Ces sources passent toutes les phrases au crible, y compris les exactes : elles font donc baisser la part de faux, mais seulement pour les candidats présents au débat. Zemmour, Lisnard et Roussel n'y figurent pas.</li>
+    </ul>
+    <p>Le site Au crible 2027 a aussi vérifié le débat TF1-LCI du 16 novembre 2026. Ses décomptes par candidat n'étant pas complets, il n'est pas intégré pour l'instant.</p>
+    <h3>Ce qui est compté</h3>
+    <ul>
+      <li>Uniquement les propos directement attribués au candidat. Rumeurs, montages et opérations de désinformation qui le visent sont exclus.</li>
+      <li>Une même phrase vérifiée par plusieurs rédactions compte une seule fois, avec le verdict le plus favorable au candidat.</li>
+      <li>Toute la carrière publique est prise en compte ; le filtre « Depuis 2025 » ne garde que les vérifications publiées à partir du 1er janvier 2025.</li>
+    </ul>
+    <h3>Regroupement des verdicts</h3>
+    <ul>
+      <li><b>Faux</b> : « Faux », « Plutôt faux », « Non » (Les Surligneurs).</li>
+      <li><b>Trompeur / partiel</b> : « Trompeur », « Hors contexte », « Partiellement vrai », « Partiellement faux », « Imprécis / exagéré », « Flou », « À nuancer », « Approximatif », « Plus compliqué » (Les Surligneurs).</li>
+      <li><b>Vrai</b> : « Vrai », « Plutôt vrai ».</li>
+      <li><b>Invérifiable</b> : « Invérifiable », « Non vérifié », « Pas sûr », « C'est pas gagné » (Les Surligneurs). Poligraph classe parfois ainsi des articles dont il n'a pas lu le verdict ; seul le cas où le verdict de la rédaction a été lu a été corrigé (Bruno Retailleau, 20 novembre 2026, « Partiellement faux » selon AFP Factuel).</li>
+    </ul>
+    <h3>Contradictions et revirements</h3>
+    <p>Chaque fiche présente deux positions publiques du candidat, datées, sur le même sujet, quand un média les a mises en regard. On distingue deux cas : une <b>contradiction</b> (le candidat dit ou fait l'inverse de ce qu'il a affirmé) et un <b>revirement</b> (il change de position, parfois en l'assumant, ce qui est indiqué). Un changement d'avis n'est pas un mensonge : chaque contradiction ou revirement compte 1 point dans l'indice pondéré et le total de points (réglable, ou à exclure), mais jamais dans la part de faux. Ces points s'ajoutent sans compter comme une déclaration supplémentaire, pour qu'un revirement ne puisse jamais faire baisser l'indice ; l'indice est plafonné à 100. Attention : cette partie repose sur une sélection dans la presse, moins systématique que les verdicts des rédactions. La même recherche a été menée pour les dix candidats ; quand aucune paire documentée n'a été trouvée, la fiche le dit.</p>
+    <h3>Indice pondéré</h3>
+    <p>Pour mettre toutes les déclarations sur un même compteur, chaque verdict rapporte des points selon un barème : <b>Faux 3</b>, <b>Trompeur / partiel 2</b>, <b>Invérifiable 1</b>, <b>Vrai 0</b>. L'indice d'un candidat est la moyenne de ses points par déclaration vérifiée, ramenée sur 100 : 100 signifie que toutes ses déclarations vérifiées ont été jugées fausses, 0 qu'elles ont toutes été jugées vraies. Le barème est modifiable sur l'accueil. Le mode « Total de points » additionne les points sans les rapporter au nombre de vérifications : il est proposé pour information, mais il avantage mécaniquement les candidats peu vérifiés et pénalise les plus exposés. Une déclaration invérifiable rapporte un point parce qu'un chiffre impossible à étayer reste un problème, mais bien moins qu'une affirmation fausse ; mettez-la à 0 si vous préférez ne pas la compter.</p>
+    <h3>Classement</h3>
+    <p>Par défaut, le podium classe les candidats selon l'indice pondéré ; il peut aussi les classer par total de points ou par part d'affirmations jugées fausses. Un candidat n'est classé qu'au-delà d'un nombre minimum de déclarations vérifiées (5, 10 ou 15, au choix), pour qu'un très petit échantillon ne domine pas. À égalité, le nombre d'affirmations fausses départage.</p>
+    <h3>Limites connues</h3>
+    <ul>
+      <li>Les rédactions vérifient ce qui circule et paraît douteux : le classement reflète d'abord leurs choix et l'exposition médiatique de chacun.</li>
+      <li>Certains candidats ont très peu de vérifications (Édouard Philippe, David Lisnard, Fabien Roussel) : leur absence du podium ne dit rien de leur exactitude.</li>
+      <li>Panel : les dix candidats déclarés les mieux placés dans les sondages publiés en novembre 2026. La liste officielle ne sera connue qu'après la clôture des parrainages, le 12 mars 2027.</li>
+    </ul>
+    <h3>Contributions</h3>
+    <p>Un formulaire de contribution ouvrira prochainement sur la page <a href="#proposer">Proposer</a>. Aucune proposition ne sera publiée directement : elle sera relue, sa source contrôlée, et elle ne sera ajoutée que si elle respecte les mêmes règles que le reste du site.</p>
+    <h3>Corrections et droit de réponse</h3>
+    <p>Toute équipe de campagne ou tout lecteur peut signaler une erreur ou une vérification manquante. Chaque correction est datée et visible. Les équipes de campagne peuvent aussi passer par la page <a href="#proposer">Proposer</a>.</p>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Vérif 2027</b> · Projet citoyen personnel et non officiel. L'auteur n'est pas journaliste et ne rend aucun verdict : chaque verdict appartient à la rédaction citée sur sa fiche.</p>
+  <p>Relevé au 30 novembre 2026. <a href="#methode">Méthode, limites et corrections</a></p>
+</div></footer>
+
+<script>
+{
+const PG='https://poligraph.fr/factchecks/';
+const TF='https://www.tf1info.fr/';
+// [date, verdict, rédaction, affirmation, fiche (slug Poligraph ou URL), groupe de doublon, article d'origine]
+const C=[
+{id:'attal',nom:'Gabriel Attal',parti:'Renaissance',note:'Candidat déclaré depuis mai 2026.',f:[
+["2025-11-21","Faux","Les Surligneurs","En tant que fonctionnaire, Sandrine Rousseau bénéficie déjà d'un régime par capitalisation (résumé)","https://lessurligneurs.eu/retraite-additionnelle-des-fonctionnaires-les-approximations-de-gabriel-attal-et-sandrine-rousseau/"],
+['2026-11-13','Pas sûr','Les Surligneurs',"Le Code du travail est passé de 5 000 à 11 000 articles entre 2004 et 2025",'https://lessurligneurs.eu/presidentielle-2027-la-constitution-du-travail-voulue-par-gabriel-attal-va-t-elle-simplifier-le-droit-du-travail/'],
+['2026-04-09','Invérifiable','AFP Factuel',"Fleuristes et boulangers interdits d'ouvrir le 1er mai",'2026-04-09-ouverture-des-boulangeries-et-fleuristes-le-1er-mai-que-dit-la-loi'],
+['2024-07-03','Plutôt faux','TF1 Info',"Un candidat aux élections législatives du Rassemblement national sur quatre a déjà tenu des propos racistes",'2024-07-03-un-candidat-du-rn-sur-quatre-a-deja-tenu-des-propos-racistes-antisemi'],
+['2024-06-28','Faux','TF1 Info',"Le simulateur de retraites Nupes est fiable",'2024-06-28-que-vaut-le-simulateur-de-retraites-lance-par-gabriel-attal-pour-crit'],
+['2024-06-20','Plutôt faux','TF1 Info',"Le Nouveau Front populaire veut sortir du nucléaire",'2024-06-20-legislatives-le-nouveau-front-populaire-veut-il-la-fin-du-nucleaire-c'],
+['2024-04-08','Plutôt faux','TF1 Info',"La France possède le « meilleur système de santé au monde »",'2024-04-08-peut-on-affirmer-comme-gabriel-attal-que-la-france-possede-le-meilleu'],
+['2024-03-28','Plutôt vrai','TF1 Info',"Dans ces 17 dernières années, le déficit public de la France n'a été sous les 3 % qu'à une seule reprise",'2024-03-28-deficit-public-sous-les-3-un-objectif-atteint-une-seule-fois-depuis-2'],
+['2024-03-10','Plutôt vrai','Franceinfo',"Une personne sur deux a trouvé un emploi dans les cinq mois suivant son entrée dans ce programme (RSA conditionné)",'2024-03-10-vrai-ou-faux-un-b-eacute-n-eacute-ficiaire-du-rsa-conditionn-eacute-s'],
+['2024-02-20','Invérifiable','Franceinfo',"Le poids des normes, c'est 60 milliards d'euros de pertes économiques pour nos entreprises",'2024-02-20-vrai-ou-faux-les-normes-font-elles-vraiment-perdre-60-milliards-d-euros-aux-entreprises-francaises-comme-l'],
+['2024-01-20','Plutôt vrai','Franceinfo',"La majorité présidentielle a sorti 550 000 personnes de la rue",'2024-01-20-vrai-ou-faux-on-a-verifie-les-chiffres-de-gabriel-attal-et-de-la-fran'],
+['2023-12-07','Invérifiable','Franceinfo',"Les moins de six ans passent presque autant de temps devant les écrans qu'à l'école (résumé)",'2023-12-07-vrai-ou-faux-les-enfants-passent-ils-quasiment-autant-de-temps-devant-les-ecrans-qu-a-l-ecole-comme-l'],
+['2023-10-05','Invérifiable','Franceinfo',"En septembre 2023, chaque enseignant gagnera 125 euros net de plus par mois",'2023-10-05-vrai-ou-faux-les-enseignants-gagnent-ils-vraiment-entre-125-et-250-eu'],
+['2023-02-02','Plutôt vrai','TF1 Info',"4 Français sur 10 partiront à la retraite avant 64 ans",'2023-02-02-avec-la-reforme-4-francais-sur-10-partiront-ils-a-la-retraite-avant-leurs-64-ans'],
+['2022-10-19','Trompeur','AFP Factuel',"La France serait privée de budget sans recours à l'article 49.3",'2022-10-19-une-france-sans-budget-qui-ne-peut-pas-payer-ses-fonctionnaires-plusi'],
+['2021-05-11','Plutôt vrai','20 Minutes',"Les violences contre les policiers ont doublé en quinze ans",'2021-05-11-policier-tue-a-avignon-le-nombre-d-agressions-contre-les-policiers-a']]},
+{id:'glucksmann',nom:'Raphaël Glucksmann',parti:'Place publique',note:'Vainqueur de la primaire sociale-démocrate.',f:[
+["2021-01-25","\u00c0 nuancer","Les Surligneurs","L'Union européenne ne dispose pas d'instruments commerciaux pour interdire les produits issus du travail forcé (résumé)","https://lessurligneurs.eu/dapres-raphael-glucksman-lunion-europeenne-ne-dispose-pas-dinstruments-commerciaux-qui-permettent-dinterdire-des-produits-dentrer-sur-le-marche-europeen-provenant/"],
+['2026-11-23','Partiellement vrai','TF1 Info',"Jamais un président n'avait autant creusé le déficit qu'Emmanuel Macron",'2026-11-23-verif-emmanuel-macron-a-t-il-creuse-le-deficit-comme-aucun-autre-pres'],
+['2026-11-20','Plutôt faux','TF1 Info',"Selon les enquêtes, le soutien des Français à l'Ukraine n'a pas faibli",'2026-11-20-verif-le-soutien-de-la-population-francaise-a-l-ukraine-est-il-vraime'],
+['2026-11-19','Plutôt faux','TF1 Info',"La bureaucratie représente 50 % du temps des policiers",'2026-11-19-verif-est-il-vrai-que-la-bureaucratie-represente-50-du-temps-des-poli','',TF+'societe/verif-est-il-vrai-que-la-bureaucratie-represente-50-du-temps-des-policiers-comme-l-explique-raphael-glucksmann-2476980.html'],
+['2026-08-24','Plutôt faux','TF1 Info',"La France est le pays européen qui compte le plus d'élèves par classe en primaire",'2026-08-24-verif-la-france-est-elle-vraiment-le-pays-europeen-qui-compte-le-plus-d-eleves-par-classe-en-primaire'],
+['2024-11-11','Plutôt vrai','TF1 Info',"L'UE a livré 4 à 5 fois moins de munitions à l'Ukraine que la Corée du Nord n'en a fourni à la Russie",'2024-11-11-verif-l-ue-a-t-elle-livre-4-a-5-fois-moins-de-munitions-a-l-ukraine-q'],
+['2024-05-07','Vrai','TF1 Info',"Pour protéger des secteurs de leur économie, les Canadiens taxent certains produits chinois à 235 %",'2024-05-07-au-canada-des-produits-chinois-sont-ils-reellement-taxes-a-235']]},
+{id:'le-pen',nom:'Marine Le Pen',parti:'Rassemblement national',note:'Candidate déclarée le 7 juillet 2026, après sa condamnation en appel ; pourvoi en cassation annoncé.',f:[
+["2020-02-03","Faux","Les Surligneurs","L'Union européenne empêche d'augmenter le SMIC (résumé)","https://lessurligneurs.eu/selon-marine-le-pen-sur-bfm-tv-lunion-europeenne-empeche-daugmenter-le-smic/"],
+['2026-11-23','Flou','Les Surligneurs',"En droit français, une association qui fait de la politique, ça s'appelle un parti politique",'https://lessurligneurs.eu/presidentielle-2027-marine-le-pen-peut-elle-supprimer-les-subventions-aux-associations-politisees/'],
+['2026-11-23','Vrai','TF1 Info',"Dès le premier enfant et dans les dix années qui suivent, une femme perd 39 % de ses revenus",'2026-11-23-verif-dix-ans-apres-un-premier-enfant-les-meres-gagnent-elles-39-de-m'],
+['2026-11-10','Faux','AFP Factuel',"Il n'y a pas de discriminations en France",'2026-11-10-pas-de-discriminations-a-l-emploi-en-france-ce-que-disent-les-etudes','disc'],
+['2026-11-09','Faux','TF1 Info',"Il n'y a pas de discriminations en France",'2026-11-09-verif-pas-de-discriminations-en-france-selon-marine-le-pen-ce-que-dis','disc',TF+'politique/elections/presidentielle/verif-pas-de-discriminations-en-france-selon-marine-le-pen-ce-que-disent-les-dernieres-enquetes-2474781.html'],
+['2026-09-17','Plutôt faux','Franceinfo',"Aujourd'hui, 70 % des Français sont éligibles au parc social et seulement 11 % en bénéficient",'2026-09-17-vrai-ou-faux-est-il-vrai-que-quot-70-des-fran-ccedil-ais-sont-eacute','hlm'],
+['2026-09-16','Plutôt faux','TF1 Info',"Les Français ne sont que 11 % à vivre dans un logement social, alors que 70 % y sont éligibles",'2026-09-16-verif-les-francais-sont-ils-seulement-11-a-vivre-dans-un-logement-soc','hlm'],
+['2026-09-14','Partiellement vrai','TF1 Info',"On compte en France 9 millions de mètres carrés de bureaux inutilisés",'2026-09-14-verif-penurie-de-logements-y-a-t-il-9-millions-de-metres-carres-de-bu'],
+['2026-06-02','Faux','Franceinfo',"Il n'y a qu'en France où la victoire d'un club de foot provoque des émeutes",'2026-06-02-vrai-ou-faux-violences-apr-egrave-s-le-sacre-europ-eacute-en-du-psg-nbsp-la-france-est-elle-le-seul-pays'],
+['2026-03-25','Faux','AFP Factuel',"Le vin n'est pas mauvais pour la santé si on n'en abuse pas",'2026-03-25-un-alcool-pas-comme-les-autres-attention-aux-idees-recues-autour-du-vin'],
+['2026-03-10','Plutôt vrai','TF1 Info',"En France, l'âge moyen du premier « emploi réel » est aujourd'hui de 27 ans",'2026-03-10-verif-l-age-moyen-du-premier-emploi-reel-en-france-est-il-aujourd-hui-de-27-ans'],
+['2025-11-05','Faux','DE FACTO',"M. Bourguiba avait interdit le voile en Algérie",'2025-11-05-presidentielle-2022-marine-le-pen-s-emmele-les-pinceaux-sur-le-port-du-voile-en-tunisie-et-en-algerie'],
+['2025-07-04','Plutôt faux','TF1 Info',"La France pourrait décider d'une « année blanche » en n'augmentant pas sa contribution au budget de l'UE",'2025-07-04-verif-marine-le-pen-propose-une-annee-blanche-sur-la-contribution-fra'],
+['2025-04-07','Faux','TF1 Info',"La moitié des décisions rendues en première instance sont révoquées en appel",'2025-04-07-verif-la-moitie-des-jugements-sont-ils-revoques-en-appel-comme-l-assu'],
+['2025-04-01','Faux','AFP Factuel',"Le jugement qui la condamne est un jugement politique violant l'État de droit",'2025-04-01-marine-le-pen-a-t-elle-ete-visee-par-un-jugement-politique-ce-que-dit'],
+['2024-12-16','Vrai','TF1 Info',"En 20 ans, la France est passée du 2e au 6e rang mondial pour l'exportation de produits agricoles",'2024-12-16-verif-en-20-ans-la-france-est-elle-passee-du-2-au-6-rang-mondial-en-m'],
+['2024-11-15','Plutôt vrai','Franceinfo',"La procureure du procès des assistants du FN a dit ne pas pouvoir demander la relaxe « parce que ça me ferait trop mal »",'2024-11-15-vrai-ou-faux-proces-des-assistants-parlementaires-du-fn-la-procureure-a-t-elle-vraiment-dit-ca-me-ferait'],
+['2024-09-10','Vrai','TF1 Info',"La France est le seul pays d'Europe à ne pas élire ses députés à la proportionnelle",'2024-09-10-la-france-est-elle-le-seul-pays-europeen-a-ne-pas-faire-elire-ses-dep'],
+['2024-07-04','Plutôt faux','Franceinfo',"Certains postes sont interdits aux binationaux en France",'2024-07-04-vrai-ou-faux-certains-postes-sont-ils-deja-interdits-aux-binationaux-comme-l-affirment-marine-le-pen-et-eric'],
+['2024-05-17','Faux','AFP Factuel',"Le nombre d'homicides a été multiplié par quatre en 15 ans en France",'2024-05-17-non-le-nombre-d-homicides-n-a-pas-ete-multiplie-par-quatre-en-15-ans'],
+['2024-05-02','Plutôt faux','TF1 Info',"On déplore le suicide d'un agriculteur tous les deux jours en France",'2024-05-02-un-agriculteur-se-suicide-t-il-tous-les-deux-jours-en-france'],
+['2024-04-16','Plutôt faux','TF1 Info',"Au pouvoir, le RN pourrait supprimer le contrôle technique des deux-roues motorisés",'2024-04-16-controle-technique-des-deux-roues-un-nouveau-gouvernement-pourrait-il'],
+['2024-03-05','Plutôt vrai','TF1 Info',"L'Europe vient d'autoriser l'importation d'insectes pour la consommation humaine",'2024-03-05-est-il-vrai-que-l-europe-vient-d-autoriser-l-importation-d-insectes-p'],
+['2024-02-20','Vrai','TF1 Info',"La dette a augmenté de 900 milliards d'euros depuis l'arrivée d'Emmanuel Macron au pouvoir",'2024-02-20-la-dette-de-la-france-a-t-elle-augmente-de-900-milliards-d-euros-depu'],
+['2023-12-01','Trompeur','AFP Factuel',"Les violences sur la voie publique explosent dans les villages",'2023-12-01-delinquance-criminalite-les-approximations-de-marine-le-pen-et'],
+['2023-11-24','Invérifiable','Franceinfo',"Le Parlement européen a adopté un projet qui « dépouille les nations » de quasiment toute leur souveraineté",'2023-11-24-vrai-ou-faux-le-parlement-europeen-a-t-il-adopte-un-rapport-qui-depouille-les-nations-de-leur-souverainete'],
+['2023-09-14','Faux','AFP Factuel',"En 2020, 156 plaintes ont été déposées chaque jour par des femmes dans les seuls transports d'Île-de-France",'2023-09-14-156-plaintes-par-jour-pour-des-violences-sexuelles-dans-les-transport'],
+['2023-06-16','Plutôt vrai','Franceinfo',"L'industrie manufacturière est passée de 14 % à 9 % en quelques années",'2023-06-16-le-vrai-du-faux-la-part-de-l-industrie-manufacturiere-est-elle-passee-de-14-a-9-du-pib-en-quelques-annees'],
+['2023-06-07','Plutôt faux','TF1 Info',"Le Front national comptait « 42 grands résistants » à sa fondation",'2023-06-07-le-front-national-comptait-il-42-grands-resistants-a-sa-creation'],
+['2022-11-21','Trompeur','AFP Factuel',"L'Ocean Viking aurait pu accoster en Tunisie",'2022-11-21-port-d-accostage-de-l-ocean-viking-attention-aux-declarations-politiq'],
+['2022-11-03','Partiellement vrai','TF1 Info',"Le taux de chômage est deux fois plus élevé chez les personnes immigrées",'2022-11-03-pole-emploi-le-taux-de-chomage-est-il-deux-fois-plus-eleve-chez-les-t'],
+['2022-06-15','Invérifiable','AFP Factuel',"Le RN est devenu le premier parti de France",'2022-06-15-le-rn-premier-parti-de-france-a-l-issue-des-legislatives-pas-si-simpl'],
+['2022-04-22','Faux','Le Dauphiné Libéré',"Vous avez licencié 15 000 soignants parce que vous refusiez qu'ils puissent se tester",'2022-04-22-desinfox-15-000-soignants-ont-ils-ete-licencies-car-ils-n-etaient-p-2'],
+['2022-04-21','Vrai','AFP Factuel',"La dette publique a augmenté de 600 milliards d'euros sous Emmanuel Macron",'2022-04-21-dette-chomage-et-tva-retour-sur-les-affirmations-contestees-du-debat'],
+['2022-02-17','Faux','AFP Factuel',"Le français est la deuxième langue la plus parlée dans le monde",'2022-02-17-le-francais-n-est-pas-la-deuxieme-langue-la-plus-parlee-dans-le-monde'],
+['2022-02-08','Faux','AFP Factuel',"Un référendum permettrait de ne plus appliquer le droit européen en France",'2022-02-08-peut-on-reviser-la-constitution-pour-rejeter-une-partie-du-droit-euro'],
+['2021-10-15','Faux','20 Minutes',"L'arrêt de l'immigration au Royaume-Uni a permis une hausse des salaires de 8,8 %",'2021-10-15-brexit-l-arret-de-l-immigration-au-royaume-uni-a-t-il-provoque-la-hau'],
+['2019-11-26','Faux','TF1 Info',"52 % des viols commis à Paris en 2014 l'ont été par des étrangers",'2019-11-26-52-des-auteurs-de-viols-a-paris-sont-etrangers-une-affirmation-relaye','viol'],
+['2019-11-25','Faux','AFP Factuel',"52 % des viols commis à Paris en 2014 l'ont été par des étrangers",'2019-11-25-52-des-viols-commis-a-paris-en-2014-l-ont-ete-par-des-etrangers-l-etu','viol'],
+['2019-10-24','Invérifiable','Le Monde',"Une loi pour « interdire le voile » en France est possible (résumé)",'2019-10-24-pourquoi-une-loi-pour-interdire-le-voile-en-france-aurait-peu-de-chan'],
+['2019-05-13','Faux','Le Monde',"La Roumanie a négocié un accord avec le Pakistan pour faire venir 500 000 travailleurs",'2019-05-13-intox-du-rn-autour-de-500-000-travailleurs-pakistanais-en-roumanie'],
+['2019-04-03','Faux','20 Minutes',"Les éoliennes coûtent huit milliards d'euros par an, supportés par la facture d'électricité",'2019-04-03-les-eoliennes-coutent-elles-vraiment-8-milliards-d-euros-par-an-comme'],
+['2019-02-25','Faux','Le Monde',"Un migrant « fraîchement débarqué » a plus de droits qu'un Français modeste",'2019-02-25-non-un-migrant-fraichement-debarque-n-est-pas-mieux-traite-qu-un-fran'],
+['2019-01-18','Faux','Le Monde',"Avec le traité d'Aix-la-Chapelle, la France va céder son siège au Conseil de sécurité de l'ONU",'2019-01-18-l-intox-de-marine-le-pen-sur-le-traite-d-aix-la-chapelle-qui-affaibli'],
+['2018-07-13','Invérifiable','AFP Factuel',"L'Union européenne a déjà versé 3 milliards à la Turquie",'2018-07-13-non-l-ue-n-a-pas-deja-verse-3-milliards-a-la-turquie-contrairement-a'],
+['2017-10-20','Invérifiable','Le Monde',"Elle est seulement remboursée de ses frais de représentation, pas rémunérée par le FN",'2017-10-20-la-defense-incoherente-de-marine-le-pen-sur-sa-remuneration-par-le-fn'],
+['2017-10-04','Invérifiable','Le Monde',"Emmanuel Macron se vantait de ne pas avoir de programme contre le terrorisme",'2017-10-04-les-intox-de-marine-le-pen-sur-le-projet-de-loi-antiterroriste']]},
+{id:'lisnard',nom:'David Lisnard',parti:'Nouvelle Énergie',note:'Maire de Cannes, candidat hors LR.',f:[
+["2026-11-18","Faux","Les Surligneurs","Le système de retraite par répartition s'apparente à une pyramide de Ponzi (résumé)","https://lessurligneurs.eu/le-systeme-de-retraites-par-repartition-repose-t-il-sur-une-arnaque-de-type-pyramide-de-ponzi/"],
+["2025-09-26","Plus compliqu\u00e9","Les Surligneurs","Il existe déjà une retraite par capitalisation obligatoire dans la fonction publique","https://lessurligneurs.eu/y-a-t-il-une-retraite-par-capitalisation-obligatoire-dans-la-fonction-publique-comme-laffirme-david-lisnard/"],
+['2025-12-01','Partiellement vrai','TF1 Info',"Jamais autant de nos compatriotes n'ont dormi dehors ou dans leur voiture",'2025-12-01-verif-n-y-a-t-il-jamais-eu-autant-de-francais-qui-dorment-dehors'],
+['2025-07-28','Invérifiable','DE FACTO',"Justification du retrait d'une place de marché à un commerçant de Cannes La Bocca (résumé)",'2025-07-28-david-lisnard-maire-lr-de-cannes-la-bocca-retire-sa-place-de-marche-a'],
+['2024-06-27','Partiellement vrai','TF1 Info',"15 candidats du Rassemblement national ont été observateurs des élections en Russie",'2024-06-27-legislatives-15-candidats-du-rn-ont-ete-verificateurs-des-elections-en-russie']]},
+{id:'melenchon',nom:'Jean-Luc Mélenchon',parti:'La France insoumise',note:'Candidat pour la quatrième fois.',f:[
+["2025-04-04","Faux","Les Surligneurs","Marine Le Pen a été « destituée » par les juges (résumé)","https://lessurligneurs.eu/condamnation-de-marine-le-pen-face-aux-attaques-contre-la-justice-retablissons-les-faits/"],
+["2024-07-09","C'est pas gagn\u00e9","Les Surligneurs","Dès cet été, les mesures du programme peuvent être prises par décret, sans vote","https://lessurligneurs.eu/la-gauche-pourra-t-elle-appliquer-tout-son-programme-des-cet-ete-comme-laffirme-jean-luc-melenchon/"],
+["2023-10-13","Faux","Les Surligneurs","Si nous acceptions de caractériser comme terroriste une action de guerre, nous la soustrairions au droit international","https://lessurligneurs.eu/jean-luc-melenchon-si-nous-acceptions-de-caracteriser-comme-terroriste-une-action-de-guerre-nous-la-soustrairions-au-droit-international/"],
+['2026-02-14','Faux','TF1 Info',"Un couple sur quatre a recours à la PMA pour avoir des enfants",'2026-02-14-verif-en-france-un-couple-sur-quatre-a-t-il-recours-a-la-pma-pour-avoir-des-enfants','',TF+'societe/verif-en-france-un-couple-sur-quatre-a-t-il-recours-a-la-pma-pour-avoir-des-enfants-comme-l-assure-jean-luc-melenchon-2424586.html'],
+['2025-10-31','Trompeur','AFP Factuel',"Les découverts seront interdits à partir du 20 novembre 2026 en France",'2025-10-31-les-decouverts-bancaires-interdits-a-partir-de-novembre-2026-c-est-trompeur'],
+['2025-10-21','Faux','TF1 Info',"La Commission européenne menace de bloquer tous les versements à la France si elle n'applique pas ses consignes budgétaires",'2025-10-21-verif-la-commission-europeenne-menace-t-elle-de-bloquer-tous-les-versements-a-la-france-sur-des-questions-de'],
+['2025-10-15','Faux','TF1 Info',"La génération 1964 sera la seule à bénéficier de la suspension de la réforme des retraites",'2025-10-15-verif-la-generation-1964-sera-t-elle-la-seule-a-profiter-d-une-suspension-de-la-reforme-des-retraites'],
+['2024-06-27','Faux','TF1 Info',"80 % des smicards sont des femmes",'2024-06-27-les-femmes-representent-elles-vraiment-80-des-smicards-comme-le-pretend-jean-luc-melenchon'],
+['2024-06-06','Faux','TF1 Info',"Les électeurs sont radiés dans les quartiers populaires avant les élections européennes",'2024-06-06-des-electeurs-sont-ils-vraiment-radies-dans-les-quartiers-populaires-comme-le-dit-jean-luc-melenchon'],
+['2024-06-02','Plutôt faux','TF1 Info',"En Géorgie, Raphaël Glucksmann a travaillé pour un « dictateur », aujourd'hui « en prison pour corruption »",'2024-06-02-que-sait-on-des-annees-georgiennes-de-raphael-glucksmann'],
+['2023-11-06','Invérifiable','Numerama',"ChatGPT n'est entraîné qu'en anglais (résumé d'un tweet)",'2023-11-06-chatgpt-n-est-il-entraine-qu-en-anglais-comme-l-affirme-melenchon'],
+['2023-09-19','Partiellement vrai','TF1 Info',"On comptera 260 millions de réfugiés climatiques d'ici à 2030 dans le monde",'2023-09-19-y-aura-t-il-260-millions-de-refugies-climatiques-d-ici-a-2030-dans-le-monde'],
+['2023-09-05','Vrai','TF1 Info',"Avec le réchauffement, l'Espagne risque de devenir un désert sur 75 % de sa surface",'2023-09-05-l-espagne-risque-t-elle-de-devenir-un-desert-sur-75-de-sa-surface'],
+['2023-06-19','Faux','Franceinfo',"Lyon-Turin : le tunnel actuel du Mont-Cenis est sous-exploité, le fret y a été divisé par sept (résumé)",'2023-06-19-le-vrai-du-faux-lyon-turin-l-039-actuel-tunnel-du-mont-cenis-est-il-aussi-sous-exploit-eacute-que-ce-qu-039'],
+['2023-04-15','Plutôt faux','TF1 Info',"La première manifestation de l'Antiquité a eu lieu à Paris vers l'an 400",'2023-04-15-la-premiere-manifestation-de-l-antiquite-a-t-elle-eu-lieu-a-paris-autour-des-annees-400','antiq'],
+['2023-04-13','Invérifiable','Franceinfo',"Aux alentours des années 400 à Paris, il y a eu la première manifestation de l'Antiquité",'2023-04-13-le-vrai-du-faux-la-premi-egrave-re-manifestation-de-l-039-antiquit-eacute-a-t-elle-eu-lieu-agrave-paris','antiq'],
+['2023-03-16','Trompeur','AFP Factuel',"Le chantage à l'exclusion des députés est puni par la loi",'2023-03-16-le-chantage-a-l-exclusion-des-deputes-d-un-groupe-parlementaire-puni-par-la-loi-le-raccourci-trompeur-de'],
+['2022-11-02','Faux','TF1 Info',"Sur ses billets de banque, l'Algérie a délaissé le français au profit de l'anglais",'2022-11-02-sur-ses-billets-de-banque-l-algerie-a-t-elle-delaisse-le-francais-au-profit-de-l-anglais'],
+['2021-10-07','Plutôt vrai','20 Minutes',"Il y a 10 millions de pauvres en France",'2021-10-07-presidentielle-2022-y-a-t-il-10-millions-de-personnes-pauvres-en-france-comme-l-affirme-jean-luc-melenchon'],
+['2020-10-15','Faux','AFP Factuel',"60 % des contaminations au Covid-19 ont lieu dans les entreprises et les écoles",'2020-10-15-covid-19-60-des-contaminations-en-france-au-travail-ou-dans-les-etablissements-scolaires-impossible-a'],
+['2017-12-01','Invérifiable','Le Monde',"Le gouvernement a « supprimé les aides qui permettent le maintien des agricultures biologiques »",'2017-12-01-les-intox-du-debat-entre-mm-melenchon-et-castaner-dans-l-emission-politique'],
+['2017-09-15','Plutôt vrai','Le Monde',"Emmanuel Macron, « président des riches » (résumé)",'2017-09-15-macron-president-des-riches-le-vrai-du-faux-de-la-charge-de-jean-luc-melenchon'],
+['2017-09-05','Invérifiable','Le Monde',"La majorité des victimes des émeutes au Venezuela sont des partisans du gouvernement (résumé)",'2017-09-05-morts-dans-les-emeutes-au-venezuela-l-etrange-comptabilite-de-melenchon']]},
+{id:'philippe',nom:'Édouard Philippe',parti:'Horizons',note:'Candidat déclaré depuis 2024.',f:[
+["2026-11-10","Approximatif","Les Surligneurs","Une discussion sur le SMIC devrait relever d'une discussion entre les partenaires sociaux, beaucoup plus qu'une décision de l'État","https://lessurligneurs.eu/laugmentation-du-smic-releve-t-elle-dune-discussion-entre-les-partenaires-sociaux-plutot-que-de-letat-comme-le-dit-edouard-philippe/"],
+["2026-10-02","\u00c0 nuancer","Les Surligneurs","Les fonctionnaires bénéficient déjà d'une retraite par capitalisation obligatoire (résumé)","https://lessurligneurs.eu/la-retraite-par-capitalisation-est-elle-obligatoire-pour-les-fonctionnaires-comme-le-dit-edouard-philippe/"],
+['2026-08-27','Partiellement vrai','TF1 Info',"En maternelle, beaucoup d'enfants ne maîtrisent pas plus de 500 mots, alors que la cible devrait être à 2 500 pour tous",'2026-08-27-verif-est-il-vrai-qu-en-maternelle-beaucoup-d-enfants-ne-maitrisent-pas-plus-de-500-mots','',TF+'education/verif-en-maternelle-beaucoup-d-enfants-maitrisent-ils-seulement-500-mots-loin-d-une-cible-de-2-500-mots-comme-le-dit-edouard-philippe-2460592.html']]},
+{id:'retailleau',nom:'Bruno Retailleau',parti:'Les Républicains',note:'Désigné par les adhérents LR en avril 2026.',f:[
+['2025-12-12','Faux','Les Surligneurs',"Seules la France et l'Italie ont un juge d'application des peines",'https://lessurligneurs.eu/le-juge-dapplication-des-peines-existe-t-il-seulement-en-france-et-en-italie-comme-laffirme-bruno-retailleau/'],
+['2026-11-20','Partiellement faux','AFP Factuel',"La France a le taux de chômage des jeunes le plus élevé d'Europe",'2026-11-20-non-la-france-n-a-pas-le-plus-fort-taux-de-chomage-des-jeunes-en-euro','','https://factuel.afp.com/doc.afp.com.D8642KE'],
+['2026-10-08','Vrai','TF1 Info',"La France investit 27 % de plus que la moyenne européenne pour ses lycées",'2026-10-08-verif-x27-la-france-investit-elle-27-de-plus-que-la-moyenne-europeenn'],
+['2026-09-23','Faux','TF1 Info',"La France est le « seul pays européen à voir le chômage augmenter »",'2026-09-23-verif-la-france-est-elle-vraiment-le-seul-pays-europeen-a-voir-le-cho'],
+['2026-01-13','Trompeur','AFP Factuel',"Un couple avec deux enfants peut gagner 1,7 Smic sans travailler",'2026-01-13-plus-d-une-fois-et-demi-le-smic-pour-une-famille-sans-travailler-un-c'],
+['2025-09-24','Plutôt vrai','TF1 Info',"La France affiche un niveau de vie « 7 000 euros » plus faible qu'en Allemagne, alors qu'il était identique il y a 25 ans",'2025-09-24-verif-un-niveau-de-vie-7-000-euros-plus-faible-en-france-qu-en-allema'],
+['2025-06-19','Faux','Franceinfo',"Nicolas Sarkozy a eu la Légion d'honneur pour son courage dans l'affaire « Human Bomb »",'2025-06-19-nicolas-sarkozy-a-t-il-recu-la-legion-d-honneur-pour-son-courage-dans'],
+['2024-09-24','Partiellement vrai','TF1 Info',"L'Italie a jugulé pratiquement les deux tiers de ses flux d'immigration irrégulière",'2024-09-24-l-italie-a-t-elle-reussi-a-diviser-par-trois-l-immigration-illegale-s'],
+['2024-04-10','Partiellement vrai','TF1 Info',"Les parlementaires allemands et européens sont bien mieux payés qu'en France",'2024-04-10-eurodeputes-et-parlementaires-allemands-sont-ils-bien-mieux-payes-que'],
+['2023-11-07','Invérifiable','Franceinfo',"Joe Biden a décidé de poursuivre le mur à la frontière mexicaine commencé par Donald Trump",'2023-11-07-vrai-ou-faux-joe-biden-a-t-il-pris-la-decision-de-poursuivre-le-mur-a-la-frontiere-entre-les-etats-unis-et'],
+['2023-07-05','Faux','TF1 Info',"Les flashballs sont apparus au moment des Gilets jaunes",'2023-07-05-non-les-flashballs-ne-datent-pas-des-gilets-jaunes-comme-l-assure-bruno-retailleau'],
+['2022-02-10','Faux','AFP Factuel',"Emmanuel Macron triche avec les règles en utilisant le carnet de chèques des Français pour faire campagne",'2022-02-10-campagne-presidentielle-emmanuel-macron-quasi-candidat-triche-t-il-av']]},
+{id:'roussel',nom:'Fabien Roussel',parti:'Parti communiste français',note:'Candidat du PCF.',f:[
+["2022-03-09","Faux","Les Surligneurs","Dans les écoles hors contrat, on ne sait pas ce qui s'y passe, qui enseigne, ce qu'ils enseignent","https://lessurligneurs.eu/fabien-roussel-sur-les-ecoles-hors-contrat-on-ne-sait-pas-ce-quon-y-enseigne-je-les-ferai-fermer/"],
+['2023-12-08','Vrai','TF1 Info',"On compte 100 TGV de moins en France qu'il y a dix ans",'2023-12-08-la-sncf-exploite-t-elle-100-tgv-de-moins-qu-il-y-a-dix-ans'],
+['2023-06-07','Plutôt vrai','TF1 Info',"On compte aujourd'hui 13 000 têtes nucléaires dans le monde",'2023-06-07-13-000-tetes-nucleaires-dans-le-monde-selon-fabien-roussel-d-ou-vient-ce-chiffre'],
+['2022-03-11','Faux','AFP Factuel',"La France est membre permanent du Conseil de sécurité grâce à l'arme nucléaire",'2022-03-11-non-l-arme-nucleaire-n-a-pas-permis-a-la-france-d-etre-membre-permanent-du-conseil-de-securite-de-l-onu'],
+['2021-12-01','Invérifiable','AFP Factuel',"Ambroise Croizat est le créateur de la Sécurité sociale",'2021-12-01-la-securite-sociale-creee-par-un-ministre-communiste-attention-a-ce-raccourci-historique']]},
+{id:'tondelier',nom:'Marine Tondelier',parti:'Les Écologistes',note:'Candidature soumise au vote des adhérents le 13 décembre 2026.',f:[
+["2025-03-28","Faux","Les Surligneurs","Avec l'accord UE-Mercosur, vous ne saurez pas d'où vient la viande","https://lessurligneurs.eu/laccord-mercosur-ue-menace-t-il-de-complexifier-letiquetage-de-la-viande-pour-les-consommateurs/"],
+['2026-11-16','Vrai','TF1 Info',"La consommation de cocaïne a été multipliée par 10 en 30 ans (résumé)",'2026-11-16-verif-drogue-la-consommation-de-cocaine-en-france-a-t-elle-ete-multip'],
+['2026-09-02','Plutôt vrai','Franceinfo',"Le pacte Dutreil est détourné à des fins d'optimisation fiscale (résumé)",'2026-09-02-vrai-ou-faux-marine-tondelier-a-t-elle-raison-de-dire-qu-039-une-loi-sur-la-transmission-d-039-entreprises'],
+['2026-08-10','Plutôt faux','TF1 Info',"On peut suspendre X pendant les élections pour lutter contre les ingérences étrangères (résumé)",'2026-08-10-verif-ingerence-etrangere-suspendre-x-le-temps-des-elections-en-france-est-ce-possible'],
+['2025-10-08','Partiellement vrai','TF1 Info',"70 % des habits des Français ne sont jamais portés (résumé)",'2025-10-08-verif-shein-au-bhv-70-des-habits-des-francais-ne-sont-ils-jamais-portes'],
+['2025-02-28','Plutôt vrai','Franceinfo',"La France paie plus pour le gaz russe que pour l'aide militaire à l'Ukraine (résumé)",'2025-02-28-vrai-ou-faux-la-france-d-eacute-pense-t-elle-plus-pour-acheter-du-gaz-russe-que-pour-aider-militairement-l'],
+['2025-02-18','Plutôt vrai','Franceinfo',"0,5 % du poids du cerveau humain est constitué de plastique (résumé)",'2025-02-18-vrai-ou-faux-est-ce-vrai-que-0-5-du-poids-de-nos-cerveaux-est-constitu-eacute-de-plastique'],
+['2025-01-27','Plutôt vrai','Franceinfo',"L'inaction climatique coûte cinq fois plus cher que l'action (résumé)",'2025-01-27-l-039-inaction-climatique-co-ucirc-te-t-elle-cinq-fois-plus-cher-que-l-039-action-en-faveur-du-climat-comme'],
+['2024-11-21','Plutôt vrai','TF1 Info',"L'accord UE-Mercosur entraînera 5 % de déforestation en plus en Amazonie en six ans (résumé)",'2024-11-21-verif-l-accord-ue-mercosur-va-t-il-entrainer-5-de-deforestation-en-plus-en-amazonie-en-six-ans'],
+['2024-07-01','Plutôt vrai','TF1 Info',"La France compte 3,3 millions de binationaux (résumé)",'2024-07-01-compte-t-on-vraiment-3-3-millions-de-citoyens-binationaux-en-france'],
+['2024-01-19','Vrai','Franceinfo',"60 % des oiseaux des champs ont disparu en Europe en 40 ans (résumé)",'2024-01-19-vrai-ou-faux-60-des-oiseaux-des-champs-ont-ils-disparu-en-europe-ces-40-derni-egrave-res-ann-eacute-es-nbsp'],
+['2023-09-11','Plutôt faux','Franceinfo',"Les anti-bassines gagnent leurs recours en justice « un par un » (résumé)",'2023-09-11-vrai-ou-faux-les-anti-bassines-gagnent-ils-les-recours-en-justice-quot-un-par-un-quot-comme-l-039-affirme-l'],
+['2023-06-09','Trompeur','AFP Factuel',"Une salade non bio coûte 17 à 27 euros à la société (résumé)",'2023-06-09-entre-17-et-27-euros-attention-aux-chiffres-censes-mesurer-le-cout-pour-la-societe-d-une-salade-non-bio'],
+['2023-05-18','Invérifiable','Franceinfo',"L'utilisation de pesticides a augmenté de 20 % en France malgré les engagements (résumé)",'2023-05-18-est-ce-que-l-039-utilisation-de-pesticides-a-augment-eacute-en-france-contrairement-aux-engagements-pris-nbsp'],
+['2023-03-09','Plutôt faux','TF1 Info',"Un tiers de l'eau consommée en France sert à refroidir les centrales nucléaires (résumé)",'2023-03-09-le-nucleaire-un-tiers-de-l-eau-consommee-en-france']]},
+{id:'zemmour',nom:'Éric Zemmour',parti:'Reconquête',note:'Candidat pour la deuxième fois.',f:[
+["2024-10-29","Faux","Les Surligneurs","La plupart des étudiants étrangers restent en France après leurs études (résumé)","https://lessurligneurs.eu/non-la-plupart-des-etudiants-etrangers-ne-restent-pas-en-france-apres-leurs-etudes/"],
+["2022-02-14","Faux","Les Surligneurs","Je n'ai pas été condamné par la justice mais pour délit d'opinion","https://lessurligneurs.eu/eric-zemmour-je-nai-pas-ete-condamne-par-la-justice-mais-pour-delit-dopinion-cest-parce-que-jai-une-parole-trop-libre-et-que-ca-gene-certains/"],
+['2026-11-11','Plutôt faux','TF1 Info',"Les États-Unis et la Suisse expulsent les étrangers après six mois passés au chômage",'2026-11-11-verif-les-etats-unis-et-la-suisse-expulsent-ils-les-etrangers-au-chom','',TF+'international/verif-les-etats-unis-et-la-suisse-expulsent-ils-les-etrangers-depuis-plus-de-six-mois-au-chomage-comme-l-affirme-eric-zemmour-2475294.html'],
+['2023-12-05','Faux','TF1 Info',"Inscrire dans la Constitution une « supériorité » des lois françaises permettrait de s'affranchir des règles européennes",'2023-12-05-inscrire-dans-la-constitution-une-superiorite-des-lois-francaises-per'],
+['2023-09-15','Trompeur','AFP Factuel',"Deux tiers des immigrés légaux arrivant chaque année en France sont musulmans",'2023-09-15-les-approximations-d-eric-zemmour-sur-les-immigres-musulmans-en-franc'],
+['2023-01-25','Faux','TF1 Info',"L'an dernier, il y a eu 122 000 agressions dans les transports d'Île-de-France, soit 330 par jour",'2023-01-25-y-a-t-il-vraiment-eu-122-000-agressions-dans-les-transports-d-ile-de'],
+['2022-04-08','Faux','AFP Factuel',"On donne aux demandeurs d'asile une carte avec 540 euros dessus",'2022-04-08-une-carte-de-540-euros-donnee-aux-demandeurs-d-asile-attention-a-cett'],
+['2022-03-24','Vrai','20 Minutes',"Barack Obama a expulsé 2,5 millions d'étrangers des États-Unis",'2022-03-24-presidentielle-2022-barack-obama-a-t-il-expulse-2-5-millions-d-etrang'],
+['2022-03-10','Faux','AFP Factuel',"L'immigration est la cause principale de la hausse des violences sexuelles",'2022-03-10-la-hausse-des-violences-sexuelles-liee-a-l-immigration-l-affirmation'],
+['2022-02-10','Faux','AFP Factuel',"Pétain a protégé les juifs français",'2022-02-10-les-juifs-francais-proteges-par-petain-la-these-d-eric-zemmour-recuse'],
+['2022-02-10','Invérifiable','Le Dauphiné Libéré',"« Zina n'était pas dans le calendrier » : propos prêtés à une interview sur les prénoms (résumé)",'2022-02-10-desinfox-vos-parents-n-ont-pas-respecte-la-loi-cette-affirmation-cont'],
+['2021-12-07','Faux','AFP Factuel',"Selon l'Insee, 22 % des nouveau-nés portent un prénom musulman",'2021-12-07-non-l-insee-n-a-pas-recense-22-de-nouveaux-nes-portant-un-prenom-musu'],
+['2021-09-24','Faux','20 Minutes',"Deux millions d'immigrés sont entrés en France pendant le mandat d'Emmanuel Macron",'2021-09-24-presidentielle-2022-deux-millions-d-immigres-et-50-milliards-d-euros'],
+['2021-06-25','Trompeur','AFP Factuel',"Les mouvements fasciste et nazi sont issus de la gauche",'2021-06-25-nazisme-et-fascisme-issus-de-la-gauche-les-affirmations-contestables'],
+['2020-06-04','Faux','Le Monde',"Aux États-Unis, les Blancs sont essentiellement tués par des Noirs",'2020-06-04-aux-etats-unis-les-blancs-sont-majoritairement-tues-par-d-autres-blan','usa'],
+['2020-06-02','Faux','AFP Factuel',"« 80 % des Blancs sont tués par des Noirs » aux États-Unis",'2020-06-02-80-des-blancs-sont-tues-par-des-noirs-aux-etats-unis-selon-zemmour-c','usa']]}
+];
+C.forEach(c=>c.f.sort((a,b)=>b[0].localeCompare(a[0])));
+// Analyses de débats : décompte complet par candidat, éditeur non identifié
+const LR='https://www.larroumec.fr/';
+const AC='https://aucrible2027.com/debat/grand-debat-restos-2026/';
+const AGG=[
+{id:'attal',d:'2026-11-16',part:1,tot:38,src:'Au crible 2027',url:AC,deb:'Débat des Restos du Cœur (TF1-LCI), 16 novembre 2026',det:[
+ ['Faux',"Personne ne peut citer un impôt que j'aurais augmenté (résumé)","L'accise sur l'électricité a été relevée en février 2024, quand il était Premier ministre."],
+ ['Plutôt faux',"Il n'existe aucun exemple de baisse de TVA réellement répercutée sur les prix (résumé)","La baisse de 2009 dans la restauration a été répercutée en partie."],
+ ['Plutôt faux',"Tous les pays du monde relèvent l'âge de la retraite (résumé)","La Pologne l'a abaissé en 2017."]]},
+{id:'melenchon',d:'2026-11-16',part:1,tot:34,src:'Au crible 2027',url:AC,deb:'Débat des Restos du Cœur (TF1-LCI), 16 novembre 2026',det:[
+ ['Faux',"Les cotisations n'ont pas été augmentées, quelles qu'elles soient, depuis 1990 (résumé)","Elles ont été relevées plusieurs fois, notamment par la réforme des retraites de 2014."],
+ ['Faux',"Jusqu'à pratiquement trois fois le Smic, les charges sont annulées","L'allègement diminue à mesure que le salaire augmente."]]},
+{id:'le-pen',d:'2026-11-16',part:1,tot:30,src:'Au crible 2027',url:AC,deb:'Débat des Restos du Cœur (TF1-LCI), 16 novembre 2026',det:[
+ ['Faux',"En droit français, une association qui fait de la politique est un parti politique (résumé)","Une association peut défendre des idées sans devenir un parti."]]},
+
+{id:'philippe',d:'2026-08-28',src:'Le débat Medef au scanner',url:LR,deb:'Débat du Medef, 27 août 2026',n:{v:4,m:1,f:0,u:1},det:[]},
+{id:'le-pen',d:'2026-08-28',src:'Le débat Medef au scanner',url:LR,deb:'Débat du Medef, 27 août 2026',n:{v:8,m:1,f:0,u:3},det:[]},
+{id:'attal',d:'2026-08-28',src:'Le débat Medef au scanner',url:LR,deb:'Débat du Medef, 27 août 2026',n:{v:6,m:2,f:0,u:2},det:[
+ ['Trompeur',"Pour la première fois depuis 15 ans, l'État avait dépensé moins que l'année précédente (baisse en volume seulement)"],
+ ['Trompeur',"Vos députés ont voté contre à l'époque où on l'a créé (votes sur les budgets d'ensemble)"]]},
+{id:'retailleau',d:'2026-08-28',src:'Le débat Medef au scanner',url:LR,deb:'Débat du Medef, 27 août 2026',n:{v:7,m:1,f:1,u:2},det:[
+ ['Faux',"Les taux d'intérêt n'ont jamais été aussi élevés"]]},
+{id:'tondelier',d:'2026-08-28',src:'Le débat Medef au scanner',url:LR,deb:'Débat du Medef, 27 août 2026',n:{v:11,m:2,f:0,u:1},det:[
+ ['Trompeur',"Divisé le fonds vert par 4 et mis 0 euro sur le leasing social"]]},
+{id:'glucksmann',d:'2026-08-28',src:'Le débat Medef au scanner',url:LR,deb:'Débat du Medef, 27 août 2026',n:{v:6,m:3,f:0,u:0},det:[
+ ['Trompeur',"1 000 milliards de dettes supplémentaires sans créer le moindre actif"],
+ ['Trompeur',"C'est la droite qui à chaque fois a cramé la caisse"]]},
+{id:'melenchon',d:'2026-08-28',src:'Le débat Medef au scanner',url:LR,deb:'Débat du Medef, 27 août 2026',n:{v:8,m:6,f:3,u:1},det:[
+ ['Faux',"Le salaire des fonctionnaires a reculé de 6 points dans le PIB"],
+ ['Faux',"Les machines qu'il est question d'installer ne fonctionnent pas (EPR)"],
+ ['Faux',"Les bassines qui ont été faites, il n'y a plus d'eau dedans"],
+ ['Trompeur',"La dépense française est dans la moyenne européenne pour l'État"],
+ ['Trompeur',"Si nous supprimons toutes les aides aux entreprises, le déficit de l'État disparaît"],
+ ['Trompeur',"Ils viennent de se racheter leurs propres dettes"],
+ ['Trompeur',"Combien paye d'impôts M. Mittal ? Zéro. Total ? Zéro"]]}
+];
+
+// Contradictions et revirements : [type, sujet, [date A, texte A], [date B, texte B], note, [[libellé, url], ...]]
+const PS='https://www.publicsenat.fr/actualites/politique/';
+const CT={
+'le-pen':[['Revirement','Sortie de l’euro',['2017',"Programme présidentiel : « rétablissement d’une monnaie nationale adaptée à notre économie »"],['2019-04-15',"Manifeste des européennes : propose de « tout remettre sur la table » sans quitter l’euro"],'',[['Public Sénat, 15 avr. 2019',PS+'europeennes-marine-le-pen-veut-tout-remettre-sur-la-table-sans-quitter-l-euro'],['Public Sénat, 14 avr. 2022',PS+'sur-l-europe-marine-le-pen-a-t-elle-vraiment-change-202482']]]],
+'melenchon':[['Revirement','Port du voile',['2010',"Qualifie le voile de « signe de soumission patriarcale »"],['2026-09-02',"Devant des militants : « J’ai été convaincu, et j’ai changé d’avis », parle d’une « erreur terrible »"],'Revirement assumé par le candidat.',[['LCP, 3 sept. 2026','https://lcp.fr/actualites/j-ai-change-d-avis-jean-luc-melenchon-regrette-aujourd-hui-ses-anciennes-positions-sur']]]],
+'philippe':[['Contradiction','Usage du 49-3',['2016-06-15',"Député, critique son usage sur la loi El Khomri : « Le 49-3 n’a jamais été une arme destinée à museler l’opposition »"],['2020-02-29',"Premier ministre, engage le 49-3 sur la réforme des retraites"],'',[['Public Sénat, 2 mars 2020',PS+'retraites-quand-edouard-philippe-denoncait-le-recours-au-49-3-181028']]]],
+'attal':[['Contradiction','Suppression de postes de fonctionnaires',['2022-11-02',"Ministre, au Sénat : « Dire que l’on va supprimer 125 000 postes de fonctionnaires sans préciser, ce n’est pas crédible »"],['2026-07-03',"Candidat, au Parisien : propose de supprimer 100 000 postes de l’État en assumant « le non-remplacement de certains départs à la retraite »"],'',[['Public Sénat, 3 juil. 2026',PS+'reduction-de-nombre-de-fonctionnaires-le-virage-a-180-degres-de-gabriel-attal']]]],
+'zemmour':[['Contradiction','Vote Marine Le Pen',['2022-03-30',"Sur BFMTV : « Si Marine Le Pen est au second tour, rien ne changera »"],['2022-04-11',"Au lendemain du 1er tour : « j’appelle mes électeurs à voter Marine Le Pen »"],'',[['Brut, 11 avr. 2022','https://www.brut.media/fr/news/avant-apres-ce-que-disait-eric-zemmour-de-marine-le-pen-d6500e97-4733-4c73-bd2e-1eb648d4b33d']]]],
+'glucksmann':[['Revirement','Alliance avec LFI face au RN',['2024-06-14',"Une « union de la gauche » est « la seule manière » d’empêcher la victoire du RN aux législatives"],['2025-11-17',"Dans Libération : « Il n’y aura pas d’alliance avec LFI », « nous ne reproduirons pas la même stratégie »"],'Revirement assumé par le candidat.',[['Europe 1, juin 2024','https://www.europe1.fr/node/12526'],['Brut, 17 nov. 2025','https://www.brut.media/fr/articles/legislatives-raphael-glucksmann-exclut-toute-union-avec-lfi-meme-pour-faire-barrage-au-rn']]]],
+'tondelier':[['Revirement','Candidature de Jean-Luc Mélenchon',['2025-12-10',"Sur Public Sénat : « une candidature commune, hors Jean-Luc Mélenchon, est forcément au deuxième tour »"],['2026-11-18',"Sur France 2 : « prête » à « travailler à une coalition autour de la candidature de Jean-Luc Mélenchon »"],'',[['Public Sénat, 10 déc. 2025',PS+'primaire-de-la-gauche-je-pense-quune-candidature-commune-hors-jean-luc-melenchon-est-forcement-au-deuxieme-tour-estime-marine-tondelier'],['LCP, 18 nov. 2026','https://lcp.fr/actualites/presidentielle-2027-marine-tondelier-prete-a-une-coalition-autour-de-jean-luc-melenchon']]]],
+'roussel':[['Revirement','Alliance avec LFI',['2024-06-10',"Cosigne avec LFI, le PS et les Écologistes l’appel à constituer le Nouveau Front populaire"],['2024-10-25',"Annonce qu’il ne se présentera plus « dans une alliance avec LFI »"],'',[['Public Sénat, juin 2024',PS+'legislatives-anticipees-la-gauche-souhaite-constituer-un-nouveau-front-populaire'],['Boursorama / AFP, 25 oct. 2024','https://www.boursorama.com/actualite-economique/actualites/nouveau-front-populaire-fabien-roussel-ne-se-presentera-plus-dans-une-alliance-avec-lfi-1feaf86727b1a60646c800a639cdd68f']]]],
+'retailleau':[],
+'lisnard':[]
+};
+const fd=d=>/^\d{4}$/.test(d)?d:fmt(d);
+function ctr(id){const L=CT[id]||[];
+  if(!L.length)return `<p class="empty">Aucune contradiction ni revirement documenté par la presse n’a été trouvé lors du relevé du 30 novembre 2026, avec la même recherche que pour les autres candidats.</p>`;
+  return L.map(x=>`<div class="ct"><div class="ct-h"><span class="chip" style="--c:${x[0]==='Contradiction'?'var(--faux)':'var(--mix)'};--cb:${x[0]==='Contradiction'?'var(--fauxbg)':'var(--mixbg)'}">${esc(x[0])}</span><b>${esc(x[1])}</b></div>
+   <div class="ct-p"><span class="ct-d">${esc(fd(x[2][0]))}</span><span>${esc(x[2][1])}</span></div>
+   <div class="ct-p"><span class="ct-d">${esc(fd(x[3][0]))}</span><span>${esc(x[3][1])}</span></div>
+   ${x[4]?`<p class="dup" style="margin:6px 0 0">${esc(x[4])}</p>`:''}
+   <div class="meta" style="font-size:13px;color:var(--mute);margin-top:6px">Source : ${x[5].map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')}</div></div>`).join('');}
+const CAT={'Faux':'f','À nuancer':'m','Approximatif':'m','Plus compliqué':'m',"C'est pas gagné":'u','Plutôt faux':'f','Non':'f','Trompeur':'m','Hors contexte':'m','Partiellement vrai':'m','Partiellement faux':'m','Imprécis':'m','Flou':'m','Vrai':'v','Plutôt vrai':'v','Invérifiable':'u','Non vérifié':'u','Pas sûr':'u'};
+const ORD={v:0,m:1,u:2,f:3};
+const COL={f:['var(--faux)','var(--fauxbg)','✕'],m:['var(--mix)','var(--mixbg)','≈'],v:['var(--vrai)','var(--vraibg)','✓'],u:['var(--inv)','var(--invbg)','?']};
+const LAB={f:'Faux',m:'Trompeur / partiel',v:'Vrai',u:'Invérifiable'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const pct=x=>Math.round(x*100);
+const ini=n=>n.split(/[\s-]+/).filter(w=>/^[A-ZÉÈ]/.test(w)).map(w=>w[0]).join('').slice(0,2);
+const href=r=>r[4].startsWith('http')?r[4]:PG+r[4];
+const st={per:'all',min:10,src:'t1',filt:'all',mode:'avg',ctr:true};
+
+function claims(c){
+  const rows=c.f.filter(r=>st.per==='all'||r[0]>='2025-01-01');
+  const g=new Map();
+  rows.forEach((r,i)=>{const k=r[5]||('i'+i);const cat=CAT[r[1]]||'u';const cur=g.get(k);if(cur===undefined||ORD[cat]<ORD[cur])g.set(k,cat)});
+  const n={f:0,m:0,v:0,u:0};g.forEach(v=>n[v]++);
+  const ag=st.src==='all'?AGG.filter(a=>a.id===c.id&&(st.per==='all'||a.d>='2025-01-01')):[];
+  ag.forEach(a=>{if(a.n)for(const k in n)n[k]+=a.n[k]});
+  const cl=(CT[c.id]||[]).filter(x=>st.per==='all'||x[3][0]>='2025-01-01');
+  const t=n.f+n.m+n.v+n.u;return{t,n,share:t?n.f/t:0,ag,nc:cl.filter(x=>x[0]==='Contradiction').length,nr:cl.filter(x=>x[0]==='Revirement').length};
+}
+const bar=s=>['f','m','v','u'].map(k=>s.t&&s.n[k]?`<i class="${k}" style="width:${s.n[k]/s.t*100}%" title="${LAB[k]} : ${s.n[k]}"></i>`:'').join('');
+const chip=v=>{const k=CAT[v]||'u';return `<span class="chip" style="--c:${COL[k][0]};--cb:${COL[k][1]}"><i aria-hidden="true">${COL[k][2]}</i>${esc(v)}</span>`};
+const av=(c,col)=>`<span class="av" style="--c:${col||'var(--rule)'}">${esc(ini(c.nom))}</span>`;
+
+const nav=document.getElementById('nav');
+nav.innerHTML=`<a href="#accueil">Accueil</a>`+C.map(c=>`<a href="#${c.id}">${esc(c.nom)}</a>`).join('')+`<a href="#proposer">Proposer</a><a href="#methode">Méthode</a>`;
+
+let shown=0,raf=0;
+function countTo(n){cancelAnimationFrame(raf);const el=document.getElementById('cnt');const from=shown,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:700;
+  const step=t=>{const p=dur?Math.min(1,(t-t0)/dur):1;shown=Math.round(from+(n-from)*p);el.textContent=shown;if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);}
+
+const W={f:3,m:2,u:1,v:0,c:1,r:1};
+const ctrN=s=>st.ctr?(s.nc||0)*W.c+(s.nr||0)*W.r:0;
+const pts=s=>s.n.f*W.f+s.n.m*W.m+s.n.u*W.u+s.n.v*W.v+ctrN(s);
+const maxW=()=>Math.max(W.f,W.m,W.u,W.v,1);
+const idx=s=>s.t?Math.min(100,pts(s)/(s.t*maxW())*100):0;
+const MODES={
+ avg:{val:s=>idx(s),fmt:s=>`${Math.round(idx(s))}<small style="font-size:.5em"> /100</small>`,txt:s=>`${Math.round(idx(s))} /100`,sub:s=>`${pts(s)} pts sur ${s.t}`,col:'Indice /100',
+  pod:'Indice pondéré d’inexactitude (sur 100) : points par déclaration vérifiée, ramenés sur 100, contradictions et revirements compris si l’option est active.'},
+ sum:{val:s=>pts(s),fmt:s=>`${pts(s)}<small style="font-size:.5em"> pts</small>`,txt:s=>`${pts(s)} pts`,sub:s=>`${s.t} déclarations`,col:'Points',
+  pod:'Total des points accumulés. Attention : ce mode avantage les candidats peu vérifiés.'},
+ share:{val:s=>s.share*100,fmt:s=>`${pct(s.share)} %`,txt:s=>`${pct(s.share)} %`,sub:s=>`${s.n.f} sur ${s.t}`,col:'Faux',
+  pod:'Part des déclarations vérifiées jugées fausses.'}};
+function renderHome(){
+  const M=MODES[st.mode];
+  const S=C.map(c=>({c,s:claims(c)}));
+  const totF=S.reduce((a,x)=>a+x.s.n.f,0),totT=S.reduce((a,x)=>a+x.s.t,0),totP=S.reduce((a,x)=>a+pts(x.s),0);
+  const outlets=new Set();C.forEach(c=>c.f.forEach(r=>{if(st.per==='all'||r[0]>='2025-01-01')outlets.add(r[2])}));
+  S.forEach(x=>x.s.ag.forEach(a=>{if(a.n)outlets.add(a.src)}));
+  const per=st.per==='all'?'':', depuis le 1er janvier 2025';
+  if(st.mode==='share'){countTo(totF);document.getElementById('cnt-l').textContent=`affirmations jugées fausses ou plutôt fausses, sur ${totT} déclarations vérifiées de ${C.length} candidats par ${outlets.size} sources${per}.`}
+  else{countTo(totP);document.getElementById('cnt-l').textContent=`points d’inexactitude cumulés (barème ${W.f}-${W.m}-${W.u}-${W.v}${st.ctr?`, contradictions ${W.c}, revirements ${W.r}`:', hors contradictions'}), sur ${totT} déclarations vérifiées de ${C.length} candidats par ${outlets.size} sources${per}.`}
+  document.getElementById('wts').hidden=st.mode==='share';
+  document.getElementById('pod-title').textContent=st.mode==='share'?'Le podium des affirmations fausses':'Le podium pondéré';
+  const rank=S.filter(x=>x.s.t>=st.min).sort((a,b)=>M.val(b.s)-M.val(a.s)||b.s.n.f-a.s.n.f);
+  const out=S.filter(x=>x.s.t<st.min).sort((a,b)=>b.s.t-a.s.t);
+  document.getElementById('pod-sub').textContent=`${M.pod} Candidats ayant au moins ${st.min} déclarations vérifiées : ${rank.length} sur ${C.length}.`;
+  document.getElementById('rk-col').textContent=M.col;
+  const top=rank.slice(0,3);const medal=['var(--gold)','var(--silver)','var(--bronze)'];const maxS=Math.max(...top.map(x=>M.val(x.s)),.01);
+  document.getElementById('podium').innerHTML=top.length?[1,0,2].filter(i=>top[i]).map(i=>{const x=top[i];const h=Math.max(24,M.val(x.s)/maxS*70);
+    return `<a class="step" href="#${x.c.id}">${av(x.c,medal[i])}<div class="who">${esc(x.c.nom)}</div><div class="pty">${esc(x.c.parti)}</div><div class="blk" style="height:${h}%;--c:${medal[i]}"><b>${M.fmt(x.s)}</b><small>${M.sub(x.s)}</small><span class="rk">${i+1}<sup>${i?'e':'er'}</sup></span></div></a>`}).join('')
+    :`<p class="empty" style="grid-column:1/-1;align-self:center">Aucun candidat n'atteint ce seuil sur cette période. Baissez le minimum ou passez à « Tout l'historique ».</p>`;
+  document.getElementById('rank').innerHTML=rank.concat(out).map(x=>{const low=x.s.t<st.min;
+    return `<tr class="${low?'low':''}"><td><div class="who-c">${av(x.c)}<div><a href="#${x.c.id}">${esc(x.c.nom)}</a><br><span style="font-size:13px;color:var(--mute)">${low?'Non classé : trop peu de vérifications':esc(x.c.parti)}</span></div></div></td><td><div class="bar">${bar(x.s)}</div></td><td class="n">${x.s.t}</td><td class="n"><b>${x.s.t?M.txt(x.s):'–'}</b></td></tr>`}).join('');
+  const all=[];C.forEach(c=>c.f.forEach(r=>all.push({c,r})));all.sort((a,b)=>b.r[0].localeCompare(a.r[0]));
+  document.getElementById('latest').innerHTML=all.slice(0,7).map(x=>item(x.r,x.c.nom)).join('');
+}
+
+function item(r,who){
+  return `<li><div class="side">${chip(r[1])}<span class="d">${fmt(r[0])}</span></div>
+  <div class="q">${who?`<b>${esc(who)}</b> : `:''}« ${esc(r[3])} »</div>
+  <div class="meta">Vérifié par ${esc(r[2])} · <a href="${esc(href(r))}" target="_blank" rel="noopener">Fiche</a>${r[6]?` · <a href="${esc(r[6])}" target="_blank" rel="noopener">Article d'origine</a>`:''}${r[5]?` <span class="dup">(même phrase vérifiée par plusieurs rédactions, comptée une fois)</span>`:''}</div></li>`}
+
+function renderCand(c){
+  const s=claims(c);
+  const av0=document.getElementById('c-av');av0.textContent=ini(c.nom);
+  document.getElementById('c-name').textContent=c.nom;
+  document.getElementById('c-meta').textContent=`${c.parti}. ${c.note}`;
+  document.getElementById('c-bar').innerHTML=bar(s);
+  const per=st.per==='all'?'':' depuis 2025';
+  document.getElementById('c-stats').innerHTML=[[s.t,'déclarations vérifiées'+per],[s.n.f,'jugées fausses'],[s.n.m,'trompeuses ou partielles'],[s.n.v,'jugées vraies'],[s.t?pct(s.share)+' %':'–','part de faux'],[s.t?Math.round(idx(s))+' /100':'–','indice pondéré'+(st.ctr&&(s.nc+s.nr)?` (dont ${ctrN(s)} pt${ctrN(s)>1?'s':''} de contradictions)`:'')]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+  const base=c.f.filter(r=>st.per==='all'||r[0]>='2025-01-01');
+  const f=document.getElementById('c-filt');
+  f.innerHTML=[['all','Toutes',base.length]].concat(['f','m','v','u'].map(k=>[k,LAB[k],base.filter(r=>(CAT[r[1]]||'u')===k).length])).map(a=>`<button data-k="${a[0]}" aria-pressed="${st.filt===a[0]}">${a[1]} (${a[2]})</button>`).join('');
+  const rows=base.filter(r=>st.filt==='all'||(CAT[r[1]]||'u')===st.filt);
+  document.getElementById('c-list').innerHTML=rows.length?rows.map(r=>item(r)).join(''):`<li><p class="empty" style="grid-column:1/-1">Aucune déclaration dans cette catégorie.</p></li>`;
+  document.getElementById('c-ctr').innerHTML=ctr(c.id);
+  const ag=AGG.filter(a=>a.id===c.id);
+  document.getElementById('c-agg').innerHTML=ag.map(a=>`<div class="agg"><h3>${esc(a.deb)} <span class="tier2">analyse de débat · éditeur non identifié</span></h3>
+    ${a.part?`<p style="margin:6px 0 0;font-size:15px">${esc(a.src)}, site bénévole dont les auteurs ne sont pas identifiés, a vérifié ${a.tot} affirmations de ce candidat pendant le débat. Seules celles jugées fausses ou plutôt fausses sont reprises ici, à titre d'information : faute de décompte complet par verdict, elles <b>ne comptent pas</b> dans les chiffres et le classement. <a href="${esc(a.url)}" target="_blank" rel="noopener">Voir l'analyse complète</a></p>`:`<p style="margin:6px 0 0;font-size:15px">${esc(a.src)} a vérifié ${a.n.v+a.n.m+a.n.f+a.n.u} affirmations : ${a.n.v} vraies ou plutôt vraies, ${a.n.m} imprécises ou trompeuses, ${a.n.f} fausses, ${a.n.u} non vérifiées. ${st.src==='all'?'Incluses dans les chiffres ci-dessus.':'Non incluses dans les chiffres (activez « + analyses de débats » sur l’accueil).'} <a href="${esc(a.url)}" target="_blank" rel="noopener">Voir l'analyse</a></p>`}
+    ${a.det.length?`<ul>${a.det.map(d=>`<li>${chip(d[0])} « ${esc(d[1])} »${d[2]?` <span style="color:var(--mute)">— ${esc(d[2])}</span>`:''}</li>`).join('')}</ul>`:''}</div>`).join('');
+}
+
+function route(){
+  const h=location.hash.slice(1)||'accueil';const c=C.find(x=>x.id===h);
+  document.getElementById('v-accueil').hidden=!!c||h==='methode'||h==='proposer';
+  document.getElementById('v-cand').hidden=!c;
+  document.getElementById('v-methode').hidden=h!=='methode';
+  document.getElementById('v-proposer').hidden=h!=='proposer';
+  nav.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
+  if(c){st.filt='all';renderCand(c);document.title=c.nom+' · Vérif 2027'}else{document.title='Vérif Présidentielle 2027';if(h!=='methode'&&h!=='proposer')renderHome()}
+  window.scrollTo(0,0);
+}
+
+function seg(id,key,num){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  st[key]=num?+b.dataset.v:b.dataset.v;e.currentTarget.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderHome()})}
+seg('seg-mode','mode');
+document.getElementById('seg-ctr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.ctr=b.dataset.v==='1';e.currentTarget.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('wct').hidden=!st.ctr;renderHome()});
+const WD={f:3,m:2,u:1,v:0,c:1,r:1};
+const syncW=()=>{for(const k in W)document.getElementById('w-'+k).value=W[k]};syncW();
+['f','m','u','v','c','r'].forEach(k=>document.getElementById('w-'+k).addEventListener('change',e=>{W[k]=+e.target.value;renderHome()}));
+document.getElementById('w-reset').addEventListener('click',()=>{Object.assign(W,WD);syncW();renderHome()});
+seg('seg-per','per');seg('seg-min','min',true);seg('seg-src','src');
+document.getElementById('c-filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.filt=b.dataset.k;const c=C.find(x=>x.id===location.hash.slice(1));if(c)renderCand(c)});
+
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
