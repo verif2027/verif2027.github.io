@@ -309,7 +309,7 @@ footer p{margin:6px 0;max-width:95ch}
 
 <footer><div class="wrap">
   <p><b>Vérif 2027</b> · Projet citoyen personnel et non officiel. L'auteur n'est pas journaliste et ne rend aucun verdict : chaque verdict appartient à la rédaction citée sur sa fiche.</p>
-  <p>Relevé au 30 novembre 2026. <a href="#methode">Méthode, limites et corrections</a></p>
+  <p>Relevé au 6 décembre 2026. <a href="#methode">Méthode, limites et corrections</a></p>
 </div></footer>
 
 <script>
@@ -392,6 +392,7 @@ const C=[
 ['2017-10-20','Invérifiable','Le Monde',"Elle est seulement remboursée de ses frais de représentation, pas rémunérée par le FN",'2017-10-20-la-defense-incoherente-de-marine-le-pen-sur-sa-remuneration-par-le-fn'],
 ['2017-10-04','Invérifiable','Le Monde',"Emmanuel Macron se vantait de ne pas avoir de programme contre le terrorisme",'2017-10-04-les-intox-de-marine-le-pen-sur-le-projet-de-loi-antiterroriste']]},
 {id:'lisnard',nom:'David Lisnard',parti:'Nouvelle Énergie',note:'Maire de Cannes, candidat hors LR.',f:[
+['2026-12-03','Difficile','Les Surligneurs',"Inscrire dans la Constitution la primauté du droit national sur l'immigration rendrait inapplicables les décisions de la CJUE et de la CEDH",'https://lessurligneurs.eu/immigration-le-candidat-david-lisnard-peut-il-contourner-leurope-en-modifiant-la-constitution/',null,null],
 ["2026-11-18","Faux","Les Surligneurs","Le système de retraite par répartition s'apparente à une pyramide de Ponzi (résumé)","https://lessurligneurs.eu/le-systeme-de-retraites-par-repartition-repose-t-il-sur-une-arnaque-de-type-pyramide-de-ponzi/"],
 ["2025-09-26","Plus compliqu\u00e9","Les Surligneurs","Il existe déjà une retraite par capitalisation obligatoire dans la fonction publique","https://lessurligneurs.eu/y-a-t-il-une-retraite-par-capitalisation-obligatoire-dans-la-fonction-publique-comme-laffirme-david-lisnard/"],
 ['2025-12-01','Partiellement vrai','TF1 Info',"Jamais autant de nos compatriotes n'ont dormi dehors ou dans leur voiture",'2025-12-01-verif-n-y-a-t-il-jamais-eu-autant-de-francais-qui-dorment-dehors'],
@@ -537,7 +538,7 @@ function ctr(id){const L=CT[id]||[];
    <div class="ct-p"><span class="ct-d">${esc(fd(x[3][0]))}</span><span>${esc(x[3][1])}</span></div>
    ${x[4]?`<p class="dup" style="margin:6px 0 0">${esc(x[4])}</p>`:''}
    <div class="meta" style="font-size:13px;color:var(--mute);margin-top:6px">Source : ${x[5].map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')}</div></div>`).join('');}
-const CAT={'Faux':'f','À nuancer':'m','Approximatif':'m','Plus compliqué':'m',"C'est pas gagné":'u','Plutôt faux':'f','Non':'f','Trompeur':'m','Hors contexte':'m','Partiellement vrai':'m','Partiellement faux':'m','Imprécis':'m','Flou':'m','Vrai':'v','Plutôt vrai':'v','Invérifiable':'u','Non vérifié':'u','Pas sûr':'u'};
+const CAT={'Faux':'f','À nuancer':'m','Approximatif':'m','Plus compliqué':'m',"C'est pas gagné":'u','Difficile':'u','Plutôt faux':'f','Non':'f','Trompeur':'m','Hors contexte':'m','Partiellement vrai':'m','Partiellement faux':'m','Imprécis':'m','Flou':'m','Vrai':'v','Plutôt vrai':'v','Invérifiable':'u','Non vérifié':'u','Pas sûr':'u'};
 const ORD={v:0,m:1,u:2,f:3};
 const COL={f:['var(--faux)','var(--fauxbg)','✕'],m:['var(--mix)','var(--mixbg)','≈'],v:['var(--vrai)','var(--vraibg)','✓'],u:['var(--inv)','var(--invbg)','?']};
 const LAB={f:'Faux',m:'Trompeur / partiel',v:'Vrai',u:'Invérifiable'};
