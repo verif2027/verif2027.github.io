@@ -296,6 +296,7 @@ footer p{margin:6px 0;max-width:95ch}
     <h3>Limites connues</h3>
     <ul>
       <li>Les rédactions vérifient ce qui circule et paraît douteux : le classement reflète d'abord leurs choix et l'exposition médiatique de chacun.</li>
+      <li>Un candidat qui se retire de la course sort du podium et du classement ; ses vérifications restent consultables sur sa page.</li>
       <li>Certains candidats ont très peu de vérifications (Édouard Philippe, David Lisnard, Fabien Roussel) : leur absence du podium ne dit rien de leur exactitude.</li>
       <li>Panel : les dix candidats déclarés les mieux placés dans les sondages publiés en novembre 2026. La liste officielle ne sera connue qu'après la clôture des parrainages, le 12 mars 2027.</li>
     </ul>
@@ -309,7 +310,7 @@ footer p{margin:6px 0;max-width:95ch}
 
 <footer><div class="wrap">
   <p><b>Vérif 2027</b> · Projet citoyen personnel et non officiel. L'auteur n'est pas journaliste et ne rend aucun verdict : chaque verdict appartient à la rédaction citée sur sa fiche.</p>
-  <p>Relevé au 14 décembre 2026. <a href="#methode">Méthode, limites et corrections</a></p>
+  <p>Relevé au 16 décembre 2026. <a href="#methode">Méthode, limites et corrections</a></p>
 </div></footer>
 
 <script>
@@ -446,7 +447,7 @@ const C=[
 ['2023-06-07','Plutôt vrai','TF1 Info',"On compte aujourd'hui 13 000 têtes nucléaires dans le monde",'2023-06-07-13-000-tetes-nucleaires-dans-le-monde-selon-fabien-roussel-d-ou-vient-ce-chiffre'],
 ['2022-03-11','Faux','AFP Factuel',"La France est membre permanent du Conseil de sécurité grâce à l'arme nucléaire",'2022-03-11-non-l-arme-nucleaire-n-a-pas-permis-a-la-france-d-etre-membre-permanent-du-conseil-de-securite-de-l-onu'],
 ['2021-12-01','Invérifiable','AFP Factuel',"Ambroise Croizat est le créateur de la Sécurité sociale",'2021-12-01-la-securite-sociale-creee-par-un-ministre-communiste-attention-a-ce-raccourci-historique']]},
-{id:'tondelier',nom:'Marine Tondelier',parti:'Les Écologistes',note:'Candidature soumise au vote des adhérents le 13 décembre 2026.',f:[
+{id:'tondelier',ret:'2026-12-13',nom:'Marine Tondelier',parti:'Les Écologistes',note:'S’est retirée de la course le 13 décembre 2026 et soutient Jean-Luc Mélenchon. Hors classement depuis ; ses vérifications restent consultables.',f:[
 ["2025-03-28","Faux","Les Surligneurs","Avec l'accord UE-Mercosur, vous ne saurez pas d'où vient la viande","https://lessurligneurs.eu/laccord-mercosur-ue-menace-t-il-de-complexifier-letiquetage-de-la-viande-pour-les-consommateurs/"],
 ['2026-11-16','Vrai','TF1 Info',"La consommation de cocaïne a été multipliée par 10 en 30 ans (résumé)",'2026-11-16-verif-drogue-la-consommation-de-cocaine-en-france-a-t-elle-ete-multip'],
 ['2026-09-02','Plutôt vrai','Franceinfo',"Le pacte Dutreil est détourné à des fins d'optimisation fiscale (résumé)",'2026-09-02-vrai-ou-faux-marine-tondelier-a-t-elle-raison-de-dire-qu-039-une-loi-sur-la-transmission-d-039-entreprises'],
@@ -594,16 +595,16 @@ function renderHome(){
   else{countTo(totP);document.getElementById('cnt-l').textContent=`points d’inexactitude cumulés (barème ${W.f}-${W.m}-${W.u}-${W.v}${st.ctr?`, contradictions ${W.c}, revirements ${W.r}`:', hors contradictions'}), sur ${totT} déclarations vérifiées de ${C.length} candidats par ${outlets.size} sources${per}.`}
   document.getElementById('wts').hidden=st.mode==='share';
   document.getElementById('pod-title').textContent=st.mode==='share'?'Le podium des affirmations fausses':'Le podium pondéré';
-  const rank=S.filter(x=>x.s.t>=st.min).sort((a,b)=>M.val(b.s)-M.val(a.s)||b.s.n.f-a.s.n.f);
-  const out=S.filter(x=>x.s.t<st.min).sort((a,b)=>b.s.t-a.s.t);
-  document.getElementById('pod-sub').textContent=`${M.pod} Candidats ayant au moins ${st.min} déclarations vérifiées : ${rank.length} sur ${C.length}.`;
+  const act=S.filter(x=>!x.c.ret);const rank=act.filter(x=>x.s.t>=st.min).sort((a,b)=>M.val(b.s)-M.val(a.s)||b.s.n.f-a.s.n.f);
+  const out=act.filter(x=>x.s.t<st.min).sort((a,b)=>b.s.t-a.s.t).concat(S.filter(x=>x.c.ret));
+  document.getElementById('pod-sub').textContent=`${M.pod} Candidats ayant au moins ${st.min} déclarations vérifiées : ${rank.length} sur ${act.length} en lice.`;
   document.getElementById('rk-col').textContent=M.col;
   const top=rank.slice(0,3);const medal=['var(--gold)','var(--silver)','var(--bronze)'];const maxS=Math.max(...top.map(x=>M.val(x.s)),.01);
   document.getElementById('podium').innerHTML=top.length?[1,0,2].filter(i=>top[i]).map(i=>{const x=top[i];const h=Math.max(24,M.val(x.s)/maxS*70);
     return `<a class="step" href="#${x.c.id}">${av(x.c,medal[i])}<div class="who">${esc(x.c.nom)}</div><div class="pty">${esc(x.c.parti)}</div><div class="blk" style="height:${h}%;--c:${medal[i]}"><b>${M.fmt(x.s)}</b><small>${M.sub(x.s)}</small><span class="rk">${i+1}<sup>${i?'e':'er'}</sup></span></div></a>`}).join('')
     :`<p class="empty" style="grid-column:1/-1;align-self:center">Aucun candidat n'atteint ce seuil sur cette période. Baissez le minimum ou passez à « Tout l'historique ».</p>`;
-  document.getElementById('rank').innerHTML=rank.concat(out).map(x=>{const low=x.s.t<st.min;
-    return `<tr class="${low?'low':''}"><td><div class="who-c">${av(x.c)}<div><a href="#${x.c.id}">${esc(x.c.nom)}</a><br><span style="font-size:13px;color:var(--mute)">${low?'Non classé : trop peu de vérifications':esc(x.c.parti)}</span></div></div></td><td><div class="bar">${bar(x.s)}</div></td><td class="n">${x.s.t}</td><td class="n"><b>${x.s.t?M.txt(x.s):'–'}</b></td></tr>`}).join('');
+  document.getElementById('rank').innerHTML=rank.concat(out).map(x=>{const low=x.s.t<st.min||!!x.c.ret;
+    return `<tr class="${low?'low':''}"><td><div class="who-c">${av(x.c)}<div><a href="#${x.c.id}">${esc(x.c.nom)}</a><br><span style="font-size:13px;color:var(--mute)">${x.c.ret?'Retiré(e) de la course : hors classement':low?'Non classé : trop peu de vérifications':esc(x.c.parti)}</span></div></div></td><td><div class="bar">${bar(x.s)}</div></td><td class="n">${x.s.t}</td><td class="n"><b>${x.s.t?M.txt(x.s):'–'}</b></td></tr>`}).join('');
   const all=[];C.forEach(c=>c.f.forEach(r=>all.push({c,r})));all.sort((a,b)=>b.r[0].localeCompare(a.r[0]));
   document.getElementById('latest').innerHTML=all.slice(0,7).map(x=>item(x.r,x.c.nom)).join('');
 }
